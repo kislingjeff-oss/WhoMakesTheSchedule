@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who makes the schedule?</title>
+<meta name="description" content="An interactive explainer for teens and young adults about shared leadership. Visitors fill a sample sign-up sheet for twelve Query discussions in two ways, top-down and shared, and watch the counts change. Then they follow one Query step by step, from sign-up to a discussion that starts with a reading and silence, and sort short examples into top-down or shared habits. Light blue, high-contrast design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08182a);--ink:light-dark(#0b2239,#eaf4ff);--mut:light-dark(#2f4b66,#b9d3ee);
+--sky:light-dark(#d4eafc,#123a5e);--deep:#0b4f8a;--line:light-dark(#9cc7ee,#2d5d88);--acc:light-dark(#c2410c,#ff8a4c);--card:light-dark(#f2f8fe,#0f2a45);--ok:light-dark(#11663a,#6ee7a8);--no:light-dark(#b42318,#ff9b8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+header{background:var(--deep);color:#fff;padding-bottom:20px}
+h1{font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin:0 0 10px}
+header p{margin:0;max-width:64ch;color:#e3f1ff}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{color:#fff;background:#ffffff26;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.1;margin:0 0 8px}
+.lead{margin:0 0 18px;color:var(--mut);max-width:66ch}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--bg);color:var(--ink);padding:6px 14px;cursor:pointer}
+button.on{background:var(--deep);color:#fff}
+.mode{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.tools label{font-weight:600}
+.sheet{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--card);border:2px solid var(--sky);border-radius:12px;padding:8px 10px}
+.row b{font-size:16px}
+.row button{min-height:40px;font-size:14.5px;padding:4px 10px;min-width:118px}
+.row button.f{background:var(--sky);border-color:var(--sky);font-weight:600}
+.row button.me{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row b{grid-column:1/-1}.row button{min-width:0}}
+.side{position:sticky;top:12px;background:var(--sky);border-radius:16px;padding:18px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.big div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.big strong{display:block;font-size:36px;line-height:1.05;color:var(--deep)}
+:root[data-theme=dark] .big strong{color:#9fd0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big strong{color:#9fd0ff}}
+.big span{font-size:14px;color:var(--mut)}
+.bars{display:grid;gap:6px;margin:8px 0 12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--acc)}
+.say{font-size:16px;margin:0}
+.flow{background:var(--sky)}
+.stepper{background:var(--bg);border-radius:16px;padding:20px;max-width:900px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots button{min-width:44px;padding:4px}
+.stepper h3{font-size:24px;margin:0 0 6px;line-height:1.15}
+.who{font-weight:600;color:var(--acc);margin:0 0 8px}
+.why{border-left:5px solid var(--deep);padding:6px 12px;background:var(--card);margin:12px 0 0}
+.nav2{display:flex;gap:10px;margin-top:16px}
+.quiz{display:grid;gap:12px;max-width:900px}
+.q{background:var(--card);border-radius:14px;padding:14px 16px}
+.q p{margin:0 0 10px;font-weight:600}
+.q .ans{display:flex;flex-wrap:wrap;gap:8px}
+.q .fb{margin:10px 0 0;font-size:16px}
+.fb.r{color:var(--ok)}.fb.w{color:var(--no)}
+.score{font-weight:700;font-size:20px;margin:0 0 10px}
+.note{font-size:14px;color:var(--mut);max-width:80ch}
+footer{background:var(--deep);color:#e3f1ff}
+footer .note{color:#d6eaff}footer a{color:#fff;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Who makes the schedule?</h1>
+<p>A small Quaker meeting in Iowa discusses twelve Queries each year. A Query is a question posed to help lead the discussion of a topic, such as peace or justice. Try two ways to fill the schedule. Then see how the meeting shares the power at each step.</p>
+<nav aria-label="Sections"><a href="#sheet">1. Fill the sheet</a><a href="#follow">2. Follow one Query</a><a href="#sort">3. Spot the habit</a></nav>
+</div></header>
+
+<section class="band" id="sheet"><div class="in">
+<h2>Fill the sign-up sheet two ways</h2>
+<p class="lead">Choose a way. Then click the buttons to fill the sheet. Watch the counts at the right.</p>
+<div class="mode" role="group" aria-label="Way to fill the sheet"><button type="button" id="mTop">Top-down: one person assigns</button><button type="button" id="mShare">Shared: each Friend signs up</button></div>
+<div class="tools"><label for="me">You are:</label><select id="me"></select><button type="button" id="auto">Fill the rest</button><button type="button" id="clear">Clear the sheet</button></div>
+<div class="sheet">
+<div class="rows" id="rows"></div>
+<aside class="side" aria-live="polite">
+<div class="big"><div><strong id="sFill">0</strong><span>of 12 discussions have a leader</span></div><div><strong id="sPeople">0</strong><span>people chose a job</span></div></div>
+<b>Jobs per person</b>
+<div class="bars" id="bars"></div>
+<p class="say" id="say"></p>
+</aside>
+</div>
+<p class="note">The names here are samples. The real sheet uses the meeting's own names. In the real sheet, the twelve Queries come from Iowa Yearly Meeting (Conservative) Faith and Practice.</p>
+</div></section>
+
+<section class="band flow" id="follow"><div class="in">
+<h2>Follow one Query</h2>
+<p class="lead">Six steps take one Query from the book to the yearly meeting. Look at who acts at each step.</p>
+<div class="stepper">
+<div class="dots" id="dots" role="group" aria-label="Steps"></div>
+<h3 id="stT"></h3>
+<p class="who" id="stW"></p>
+<p id="stD"></p>
+<p class="why" id="stY"></p>
+<div class="nav2"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+</div>
+</div></section>
+
+<section class="band" id="sort"><div class="in">
+<h2>Spot the habit</h2>
+<p class="lead">Read each example. Is it a top-down habit or a shared habit? Many of these habits come from the wider culture, so we bring them into our groups without noticing.</p>
+<p class="score" id="score" aria-live="polite"></p>
+<div class="quiz" id="quiz"></div>
+<div class="nav2"><button type="button" id="reset">Start again</button></div>
+</div></section>
+
+<footer class="band"><div class="in note">
+<p>See also: <a href="../query-discussions-without-a-boss/">Query discussions without a boss</a> (infographic) and <a href="../who-makes-the-schedule-study-guide/">the study guide</a>.</p>
+<p>Based on the Queries tab and User Guide of the Bear Creek Friends Organizing page (December 2026), the Query Discussion Sign-Up page (October 2026), and Iowa Yearly Meeting (Conservative) Faith and Practice, pages 31 to 45. The meeting has not named a Query response coordinator yet.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q=["Meeting for Worship","Outreach","Meeting for Business","Harmony Within the Meeting","Mutual Care","Education","Home and Family","Personal Responsibility","Civic Responsibility","Environmental Responsibility","Social and Economic Justice","Peace and Nonviolence"];
+const P=["Maya","Jonah","Ruth","Theo","Lena","Sam","Grace","Ali"];
+
+let st={mode:'share',me:'Maya',lead:Array(12).fill(''),rep:Array(12).fill('')};
+const hot=window.claude?.hot;
+function boot(d){if(d&&Array.isArray(d.lead)&&d.lead.length===12)st=Object.assign(st,d);init();}
+function init(){
+ $('me').innerHTML=P.map(p=>`<option${p===st.me?' selected':''}>${esc(p)}</option>`).join('');
+ $('me').onchange=e=>{st.me=e.target.value;draw();};
+ $('mTop').onclick=()=>{st.mode='top';clear();};
+ $('mShare').onclick=()=>{st.mode='share';clear();};
+ $('clear').onclick=clear;
+ $('auto').onclick=auto;
+ $('rows').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const i=+b.dataset.i,k=b.dataset.k,arr=st[k];
+  const who=st.mode==='top'?nextFree():st.me;
+  if(st.mode==='top'){arr[i]=arr[i]?'':who;}
+  else{ if(arr[i]&&arr[i]!==st.me){say(`${arr[i]} has this job. Talk with ${arr[i]} first. Do not erase a name.`);return;} arr[i]=arr[i]?'':st.me;}
+  draw();};
+ drawSteps();drawQuiz();draw();
+}
+let rr=0;
+function nextFree(){rr=(rr+1)%3;return ["Ruth","Jonah","Theo"][rr];}
+function clear(){st.lead=Array(12).fill('');st.rep=Array(12).fill('');rr=0;draw();}
+function auto(){
+ if(st.mode==='top'){for(let i=0;i<12;i++){if(!st.lead[i])st.lead[i]=["Ruth","Jonah","Theo"][i%3];if(!st.rep[i])st.rep[i]="Ruth";}}
+ else{let j=0;for(let i=0;i<12;i++){if(!st.lead[i]){st.lead[i]=P[j%P.length];j++;}if(!st.rep[i]){st.rep[i]=P[(j+3)%P.length];j++;}}}
+ draw();}
+let msg='';function say(t){msg=t;$('say').textContent=t;}
+function draw(){
+ $('mTop').classList.toggle('on',st.mode==='top');$('mShare').classList.toggle('on',st.mode==='share');
+ $('mTop').setAttribute('aria-pressed',st.mode==='top');$('mShare').setAttribute('aria-pressed',st.mode==='share');
+ $('me').disabled=st.mode==='top';
+ const lab=(k,i)=>{const v=st[k][i];return v?esc(v):(k==='lead'?'Lead':'Report');};
+ $('rows').innerHTML=Q.map((q,i)=>`<div class="row"><b>${i+1}. ${esc(q)}</b>${['lead','rep'].map(k=>`<button type="button" data-i="${i}" data-k="${k}" class="${st[k][i]?(st[k][i]===st.me&&st.mode==='share'?'me':'f'):''}" aria-label="${k==='lead'?'Query leader':'Report'} for Query ${i+1}: ${st[k][i]?esc(st[k][i]):'open'}">${lab(k,i)}</button>`).join('')}</div>`).join('');
+ const cnt={};[...st.lead,...st.rep].forEach(n=>{if(n)cnt[n]=(cnt[n]||0)+1;});
+ const names=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);const max=Math.max(1,...Object.values(cnt));
+ $('sFill').textContent=st.lead.filter(Boolean).length;$('sPeople').textContent=names.length;
+ $('bars').innerHTML=names.length?names.map(n=>`<div class="bar"><span>${esc(n)}</span><i style="width:${cnt[n]/max*100}%"></i><span>${cnt[n]}</span></div>`).join(''):'<span class="note">No names yet.</span>';
+ const full=st.lead.every(Boolean)&&st.rep.every(Boolean);
+ let t;
+ if(st.mode==='top')t=full?'One scheduler decided all 24 jobs. Three people do all the work. Nobody else was asked.':'In this way, Ruth decides every name. You cannot choose a job for yourself.';
+ else t=full?`${names.length} people share 24 jobs. Each person chose their own job. Everyone can see the whole plan.`:'In this way, you write your own name. Pick a different person in "You are" to act as another Friend.';
+ say(t);
+ hot?.snapshot?.(()=>st);
+}
+const S=[
+['The twelve Queries','The yearly meeting gives them; each meeting sets the order','The yearly meeting book, Faith and Practice, has twelve Queries. Each Query asks how Friends live. Examples are "Peace and Nonviolence" and "Social and Economic Justice". Each meeting decides its own rotating schedule: which Query it discusses each month.','The questions belong to everyone. Each local meeting sets its own order.'],
+['Friends sign up','Each Friend, for themselves','One shared page lists all twelve Queries. A Friend picks a Query, a date, a Query leader and a person to give the report. The page saves each change, and everyone can see it.','Nobody waits for permission. If a name is already there, you talk with that Friend first.'],
+['New Friends learn by doing','A new Friend and an experienced Friend','The guide on the page says: is this your first time? Ask an experienced Friend to lead the discussion with you.','Skills spread to more people. Leadership does not stay with the same few.'],
+['The Query discussion','The Query leader opens, then the whole group','The discussion happens in the hour before worship on the first Sunday of the month. The leader reads the Advice and Queries for the month. There is no lecture. Friends then wait in silence, as in silent worship, and speak when they are moved. The discussion is a little less formal than worship, but much of the time is silent. Friends join in person at the meetinghouse or on Zoom.','The leader does not tell the group what to think. Each voice, and the silence, has a place. People who cannot travel still have a voice.'],
+['Gather the answers','The Query response coordinator, as a helper','A Friend volunteers or is nominated to be the coordinator. The coordinator collects the replies from Friends and drafts a response. On the organizing page, the coordinator\u2019s name shows above the sign-up sheet, so everyone knows who gathers.','The coordinator serves the group. The coordinator does not decide alone.'],
+['Decide and send','The whole meeting, in meeting for business','The draft goes to meeting for business. Friends look for unity, with no vote. Before the August yearly meeting sessions, chosen responses go to the yearly meeting.','The final answer belongs to the whole meeting.']];
+let si=0;
+function drawSteps(){$('dots').innerHTML=S.map((s,i)=>`<button type="button" data-s="${i}" aria-label="Step ${i+1}: ${esc(s[0])}">${i+1}</button>`).join('');
+ $('dots').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){si=+b.dataset.s;showStep();}};
+ $('prev').onclick=()=>{si=Math.max(0,si-1);showStep();};$('next').onclick=()=>{si=Math.min(S.length-1,si+1);showStep();};showStep();}
+function showStep(){const s=S[si];$('stT').textContent=`Step ${si+1}: ${s[0]}`;$('stW').textContent='Who acts: '+s[1];$('stD').textContent=s[2];$('stY').textContent='Why it matters: '+s[3];
+ [...$('dots').children].forEach((b,i)=>{b.classList.toggle('on',i===si);b.setAttribute('aria-current',i===si?'step':'false');});$('prev').disabled=si===0;$('next').disabled=si===S.length-1;}
+const QZ=[
+['The oldest member picks who leads each discussion.','t','One person holds the choice. Others wait to be picked.'],
+['A shared page lists every open job, and people add their own names.','s','Anyone can see the plan and choose a job.'],
+['Only people in the room can speak at the discussion.','t','People who cannot travel lose their voice.'],
+['A new member leads a discussion together with an experienced member.','s','Skills move to new people.'],
+['The leader gives a long lecture, and the others listen.','t','One voice fills the time. The others only receive.'],
+['After the reading, the group waits in silence before anyone speaks.','s','The silence gives every person time and room to speak.'],
+['Someone erases a name on the sheet and writes their own.','t','Taking a place without talking first puts one person over another.'],
+['The group decides the final answer together, with no vote.','s','The answer belongs to the whole group.'],
+['The coordinator writes the response alone and sends it.','t','The helper role becomes a boss role.'],
+['The coordinator\u2019s name is on the page, so everyone knows who gathers.','s','The role is open and visible. People can ask questions.']];
+let ans={};
+function drawQuiz(){$('quiz').innerHTML=QZ.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q[0])}</p><div class="ans" role="group" aria-label="Answer for example ${i+1}"><button type="button" data-q="${i}" data-a="t">Top-down</button><button type="button" data-q="${i}" data-a="s">Shared</button></div><p class="fb" id="fb${i}"></p></div>`).join('');
+ $('quiz').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;ans[b.dataset.q]=b.dataset.a;markQuiz();};
+ $('reset').onclick=()=>{ans={};drawQuiz();};markQuiz();}
+function markQuiz(){let r=0;QZ.forEach((q,i)=>{const a=ans[i],f=$('fb'+i);
+ document.querySelectorAll(`button[data-q="${i}"]`).forEach(b=>{b.classList.toggle('on',b.dataset.a===a);b.setAttribute('aria-pressed',b.dataset.a===a);});
+ if(!a){f.textContent='';f.className='fb';return;}const ok=a===q[1];if(ok)r++;f.className='fb '+(ok?'r':'w');f.textContent=(ok?'Correct. ':'Look again. This is '+(q[1]==='t'?'top-down':'shared')+'. ')+q[2];});
+ const n=Object.keys(ans).length;$('score').textContent=n?`${r} of ${n} correct`:'Answer all ten examples.';}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
